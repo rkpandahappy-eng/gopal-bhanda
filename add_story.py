@@ -36,7 +36,10 @@ def save(f, data):
     f.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 
 
-def add(lang, story_path, picture=None):
+GROUPS = {'fun', 'moral', 'court', 'village'}
+
+
+def add(lang, story_path, picture=None, tags=()):
     lines = [l.strip() for l in pathlib.Path(story_path).read_text(encoding='utf-8-sig').splitlines()]
     lines = [l for l in lines if l]
     if len(lines) < 2:
@@ -51,7 +54,11 @@ def add(lang, story_path, picture=None):
     if any(s['title'] == title for s in stories):
         stop(f'A story called "{title}" is already there.')
     new_id = max([s['id'] for s in stories] + [FIRST_ID - 1]) + 1
-    entry = {'id': new_id, 'title': title, 'added': datetime.date.today().isoformat(), 'paras': paras}
+    bad = [g for g in tags if g not in GROUPS]
+    if bad:
+        stop(f'Unknown group(s): {bad}. Use: fun, moral, court, village')
+    entry = {'id': new_id, 'title': title, 'added': datetime.date.today().isoformat(),
+             'tags': list(tags), 'paras': paras}
     if picture:
         from PIL import Image  # pip install pillow
         name = f'art/{lang}{new_id}.jpg'
@@ -92,7 +99,15 @@ if __name__ == '__main__':
         show()
     elif a[:1] == ['remove'] and len(a) == 3:
         remove(a[1], a[2])
-    elif len(a) in (2, 3) and a[0] in ('or', 'en'):
-        add(*a)
+    elif a and a[0] in ('or', 'en'):
+        tags = ()
+        if '--tags' in a:
+            i = a.index('--tags')
+            tags = tuple(x.strip() for x in a[i + 1].split(',') if x.strip())
+            a = a[:i] + a[i + 2:]
+        if len(a) not in (2, 3):
+            print(__doc__)
+        else:
+            add(*a, tags=tags)
     else:
         print(__doc__)
