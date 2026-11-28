@@ -1,0 +1,45 @@
+HOW TO ADD NEW STORIES TO THE GOPAL BHANDA APP (no app update needed)
+====================================================================
+
+The app has its stories inside it. NEW stories live on this free website
+(GitHub Pages). Every time the app opens with internet, it checks this
+website and shows any new stories at the top, with a gold "ନୂଆ" badge for
+3 weeks. Users do not need to update the app. Cost: Rs 0.
+
+EASIEST WAY
+-----------
+Ask Claude: "Add story NN to the Gopal Bhanda app online"
+(or paste a new story). Claude adds it, makes a picture if you want,
+and publishes it.
+
+DOING IT YOURSELF
+-----------------
+1. Write the story in Notepad and save it as UTF-8 text, for example
+   story.txt:
+      first line  = the title
+      next lines  = the story, one paragraph per line
+
+2. Open a terminal in this folder (gopal-bhanda-site) and run:
+      python add_story.py or story.txt
+   With a picture:
+      python add_story.py or story.txt picture.jpg
+   For the English section use "en" instead of "or".
+
+3. Publish:
+      git add -A
+      git commit -m "New story"
+      git push
+
+4. Wait about 2-10 minutes. Open the app with internet: the story is there.
+
+OTHER COMMANDS
+--------------
+   python add_story.py list              shows all online stories
+   python add_story.py remove or 1003    removes Odia online story 1003
+
+RULES
+-----
+- Online story numbers start at 1001 (the tool does this for you).
+- Do not change a story's number after publishing: favourites and
+  "read" ticks use it.
+- Keep Odia stories in Odia letters only (the tool warns about English).
