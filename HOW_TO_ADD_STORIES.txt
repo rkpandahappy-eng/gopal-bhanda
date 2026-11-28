@@ -8,7 +8,7 @@ need to update the app. Cost: Rs 0.
 
 EASIEST: THE ADMIN PANEL (like Odia Khana)
 -------------------------------------------
-Open  https://gopal-bhanda.pages.dev/admin/  and sign in with your
+Open the admin page (gopal-bhanda Worker on Cloudflare, /admin/) and sign in with your
 admin password.
   - "ନୂଆ ଗପ ଯୋଡ଼ନ୍ତୁ" (Add a new story): write the title, paste the story
     (one paragraph per line), tick its groups (ମଜା କଥା, ନୀତି କଥା,
