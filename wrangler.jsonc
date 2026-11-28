@@ -1,0 +1,11 @@
+{
+  // Cloudflare Worker settings for the Gopal Bhanda story website + admin.
+  "name": "gopal-bhanda",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  }
+}
