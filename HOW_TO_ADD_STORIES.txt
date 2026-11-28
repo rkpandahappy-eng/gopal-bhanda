@@ -1,45 +1,57 @@
 HOW TO ADD NEW STORIES TO THE GOPAL BHANDA APP (no app update needed)
 ====================================================================
 
-The app has its stories inside it. NEW stories live on this free website
-(GitHub Pages). Every time the app opens with internet, it checks this
-website and shows any new stories at the top, with a gold "ନୂଆ" badge for
-3 weeks. Users do not need to update the app. Cost: Rs 0.
+The app has its stories inside it. NEW stories live on this free website.
+Every time the app opens with internet, it checks for new stories and
+shows them at the top with a gold "ନୂଆ" badge for 3 weeks. Users do not
+need to update the app. Cost: Rs 0.
 
-EASIEST WAY
------------
-Ask Claude: "Add story NN to the Gopal Bhanda app online"
-(or paste a new story). Claude adds it, makes a picture if you want,
-and publishes it.
+EASIEST: THE ADMIN PANEL (like Odia Khana)
+-------------------------------------------
+Open  https://gopal-bhanda.pages.dev/admin/  and sign in with your
+admin password.
+  - "ନୂଆ ଗପ ଯୋଡ଼ନ୍ତୁ" (Add a new story): write the title, paste the story
+    (one paragraph per line), tick its groups (ମଜା କଥା, ନୀତି କଥା,
+    ରାଜା ଓ ଗୋପାଳ, ଗାଁ ଜୀବନ), add a picture if you like, press
+    "ପ୍ରକାଶ କରନ୍ତୁ" (Publish).
+  - Tap a story in the list to change it or remove it.
+  - Use the "English stories" tab for the English section.
+Phones get the change in about 5-10 minutes. Every change is saved in the
+GitHub history, so anything can be undone.
 
-DOING IT YOURSELF
------------------
-1. Write the story in Notepad and save it as UTF-8 text, for example
-   story.txt:
-      first line  = the title
-      next lines  = the story, one paragraph per line
+ONE-TIME SETUP OF THE ADMIN PANEL (about 10 minutes)
+----------------------------------------------------
+A) Make a GitHub key that can change only this website:
+   1. github.com -> your photo -> Settings -> Developer settings ->
+      Personal access tokens -> Fine-grained tokens -> Generate new token.
+   2. Name: gopal-bhanda-admin. Expiration: 1 year (or "No expiration").
+   3. Repository access: "Only select repositories" -> gopal-bhanda.
+   4. Permissions -> Repository permissions -> Contents: Read and write.
+   5. Generate, and copy the key (you see it only once). Keep it private.
 
-2. Open a terminal in this folder (gopal-bhanda-site) and run:
-      python add_story.py or story.txt
-   With a picture:
-      python add_story.py or story.txt picture.jpg
-   For the English section use "en" instead of "or".
+B) Put the website on Cloudflare Pages (same as Odia Khana):
+   1. dash.cloudflare.com -> Workers & Pages -> Create -> Pages ->
+      Connect to Git -> choose "gopal-bhanda".
+   2. Project name: gopal-bhanda. Framework preset: None.
+      Build command: (leave empty). Output directory: /  (or leave empty).
+   3. Save and Deploy.
+   4. Project -> Settings -> Variables and Secrets -> Add (type: Secret):
+        ADMIN_PASSWORD = a password you choose, at least 12 characters
+        GITHUB_TOKEN   = the key from step A
+   5. Deployments -> latest -> Retry deployment (so the secrets apply).
+   6. Open https://gopal-bhanda.pages.dev/admin/ and sign in.
 
-3. Publish:
-      git add -A
-      git commit -m "New story"
-      git push
-
-4. Wait about 2-10 minutes. Open the app with internet: the story is there.
-
-OTHER COMMANDS
---------------
-   python add_story.py list              shows all online stories
-   python add_story.py remove or 1003    removes Odia online story 1003
+DOING IT BY HAND (if ever needed)
+---------------------------------
+   python add_story.py or story.txt [picture.jpg]     (en for English)
+   python add_story.py list
+   python add_story.py remove or 1003
+   then: git add -A, git commit -m "New story", git push
 
 RULES
 -----
-- Online story numbers start at 1001 (the tool does this for you).
-- Do not change a story's number after publishing: favourites and
+- Online story numbers start at 1001 (the panel does this for you).
+- Never change a story's number after publishing: favourites and
   "read" ticks use it.
-- Keep Odia stories in Odia letters only (the tool warns about English).
+- Keep Odia stories in Odia letters only (the panel warns about English).
+- Never put passwords or keys in this repository: everything here is public.
