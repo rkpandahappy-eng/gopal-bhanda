@@ -8,7 +8,7 @@ need to update the app. Cost: Rs 0.
 
 EASIEST: THE ADMIN PANEL (like Odia Khana)
 -------------------------------------------
-Open the admin page (gopal-bhanda Worker on Cloudflare, /admin/) and sign in with your
+Open  https://gopal-bhanda.rkpandahappy.workers.dev/admin/  and sign in with your
 admin password.
   - "ନୂଆ ଗପ ଯୋଡ଼ନ୍ତୁ" (Add a new story): write the title, paste the story
     (one paragraph per line), tick its groups (ମଜା କଥା, ନୀତି କଥା,
@@ -29,17 +29,15 @@ A) Make a GitHub key that can change only this website:
    4. Permissions -> Repository permissions -> Contents: Read and write.
    5. Generate, and copy the key (you see it only once). Keep it private.
 
-B) Put the website on Cloudflare Pages (same as Odia Khana):
-   1. dash.cloudflare.com -> Workers & Pages -> Create -> Pages ->
-      Connect to Git -> choose "gopal-bhanda".
-   2. Project name: gopal-bhanda. Framework preset: None.
-      Build command: (leave empty). Output directory: /  (or leave empty).
-   3. Save and Deploy.
-   4. Project -> Settings -> Variables and Secrets -> Add (type: Secret):
+B) Cloudflare (already done: the "gopal-bhanda" Worker builds from GitHub):
+   1. dash.cloudflare.com -> Workers & Pages -> gopal-bhanda -> Settings ->
+      Variables and secrets -> Add (type: Secret):
         ADMIN_PASSWORD = a password you choose, at least 12 characters
         GITHUB_TOKEN   = the key from step A
-   5. Deployments -> latest -> Retry deployment (so the secrets apply).
-   6. Open https://gopal-bhanda.pages.dev/admin/ and sign in.
+   2. Deploy / save, then open
+      https://gopal-bhanda.rkpandahappy.workers.dev/admin/ and sign in.
+   (If builds ever stop: GitHub -> Settings -> Applications ->
+    Cloudflare Workers and Pages -> make sure gopal-bhanda is selected.)
 
 DOING IT BY HAND (if ever needed)
 ---------------------------------
